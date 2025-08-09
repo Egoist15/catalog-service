@@ -14,16 +14,10 @@ public class Product {
     @Id
     private String id;
 
-    @NotBlank
     private String name;
-
     private String description;
-
-    @NotNull
     private BigDecimal price;
-
     private String category;
-
     private String imageUrl;
 
     private Instant createdAt = Instant.now();

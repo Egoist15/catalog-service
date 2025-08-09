@@ -1,5 +1,7 @@
 package com.es.catalog.controller;
 
+import com.es.catalog.dto.ProductRequestDto;
+import com.es.catalog.dto.ProductResponseDto;
 import com.es.catalog.model.Product;
 import com.es.catalog.service.ProductService;
 import jakarta.validation.Valid;
@@ -20,23 +22,24 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Product create(@Valid @RequestBody Product product) {
-        return service.createProduct(product);
+    public ProductResponseDto create(@Valid @RequestBody ProductRequestDto request) {
+        return service.createProduct(request);
     }
 
+
     @GetMapping
-    public List<Product> getAll() {
+    public List<ProductResponseDto> getAll() {
         return service.getAllProducts();
     }
 
     @GetMapping("/{id}")
-    public Product getById(@PathVariable String id) {
+    public ProductResponseDto getById(@PathVariable String id) {
         return service.getProductById(id);
     }
 
     @PutMapping("/{id}")
-    public Product update(@PathVariable String id, @Valid @RequestBody Product product) {
-        return service.updateProduct(id, product);
+    public ProductResponseDto update(@PathVariable String id, @Valid @RequestBody ProductRequestDto request) {
+        return service.updateProduct(id, request);
     }
 
     @DeleteMapping("/{id}")
